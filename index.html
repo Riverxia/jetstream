@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131a" />
+    <title>Jetstream</title>
+    <script src="./scramjet/scramjet.js"></script>
+    <script src="./controller/controller.api.js"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <a class="brand" href="./" aria-label="Jetstream home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>jetstream</span>
+      </a>
+      <form id="address-form" class="address-form">
+        <input
+          id="address"
+          type="text"
+          placeholder="Enter a URL or search"
+          aria-label="Website address"
+          autocomplete="url"
+          spellcheck="false"
+        />
+        <button type="submit">Go</button>
+      </form>
+      <button id="settings-toggle" class="icon-button" type="button" aria-expanded="false">
+        Wisp settings
+      </button>
+    </header>
+
+    <aside id="settings" class="settings" hidden>
+      <form id="wisp-form">
+        <label for="wisp-url">Wisp server</label>
+        <div class="settings-row">
+          <input
+            id="wisp-url"
+            type="text"
+            placeholder="wss://your-wisp-server.example/"
+            autocomplete="url"
+            spellcheck="false"
+            required
+          />
+          <button type="submit">Connect</button>
+        </div>
+        <p>Use your Wisp WebSocket URL. HTTPS-hosted sites require a secure <code>wss://</code> endpoint.</p>
+      </form>
+    </aside>
+
+    <main>
+      <p id="status" role="status" aria-live="polite">Set a Wisp server to start browsing.</p>
+      <iframe id="browser" title="Proxied website" allow="fullscreen; autoplay"></iframe>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
