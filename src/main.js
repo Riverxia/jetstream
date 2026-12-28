@@ -4,7 +4,6 @@ import {
   Controller,
 } from "@mercuryworkshop/scramjet-controller";
 import LibcurlClient from "@mercuryworkshop/libcurl-transport";
-import "./style.css";
 
 const baseUrl = new URL(import.meta.env.BASE_URL, location.href);
 const basePath = baseUrl.pathname;
